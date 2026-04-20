@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pooling Guides</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="guides-body">
+    <div class="guides-layout">
+      <header class="guides-topbar">
+        <div class="guides-brand">
+          <div class="guides-brand__mark"></div>
+          <div>
+            <strong>Pooling Guides</strong>
+            <span>Дизайн-система логистического продукта</span>
+          </div>
+        </div>
+        <nav class="guides-topnav">
+          <a href="./index.html">Главная</a>
+          <a href="#principles">Принципы</a>
+          <a href="#foundations">Основы</a>
+          <a href="#components">Компоненты</a>
+          <a href="./icons.html">Иконки</a>
+          <a href="#patterns">Паттерны</a>
+          <a href="#figma-sources">Figma</a>
+          <a href="../app.html">React preview</a>
+        </nav>
+      </header>
+
+      <aside class="guides-sidebar">
+        <label class="guides-search">
+          <span>Поиск по гайдам</span>
+          <input type="text" value="Кнопка, поля, статусы, фильтры" readonly />
+        </label>
+
+        <div class="guides-nav">
+          <section class="guides-nav__group">
+            <h3>Принципы</h3>
+            <a href="#principles">Базовые</a>
+            <a href="#tone">Визуальный язык</a>
+            <a href="#typography">Типографика</a>
+            <a href="#spacing">Отступы и плотность</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Основы</h3>
+            <a href="#colors">Цвет</a>
+            <a href="#typography">Текстовые стили</a>
+            <a href="#sizing">Размеры</a>
+            <a href="#tokens">Токены</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Компоненты</h3>
+            <a href="#buttons">Кнопки</a>
+            <a href="#fields">Поля</a>
+            <a href="#choices">Элементы выбора</a>
+            <a href="#tabs">Табы</a>
+            <a href="#statuses">Статусы</a>
+            <a href="#transport-states">Тип кузова</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Иконки</h3>
+            <a href="#icons">Библиотека</a>
+            <a href="./icons.html">Подробная страница</a>
+            <a href="#icon-naming">Нейминг</a>
+            <a href="#icon-preview">Превью</a>
+            <a href="../icons/meta/rename-map.csv">Rename map</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Паттерны</h3>
+            <a href="#request-card">Карточка заявки</a>
+            <a href="#application-shell">Экран списка заявок</a>
+            <a href="#filter-panel">Панель фильтров</a>
+            <a href="#filters-auction">Filters Auction</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Ресурсы</h3>
+            <a href="../tokens/tokens.json">JSON tokens</a>
+            <a href="../src/styles/tokens.css">CSS tokens</a>
+            <a href="../README.md">README</a>
+            <a href="../references/figma/filters-auction.fig">Filters Auction.fig</a>
+          </section>
+        </div>
+      </aside>
+
+      <main class="guides-content">
+        <section class="guides-hero">
+          <span class="guides-eyebrow">Первоисточник интерфейсных решений</span>
+          <h1>Гайды по дизайн-системе Pooling</h1>
+          <p>
+            Здесь собраны foundations, компоненты и экранные паттерны для логистического
+            сервиса. Структура страницы вдохновлена форматом `guides.kontur.ru`, но
+            адаптирована под ваш продукт и ваши цвета.
+          </p>
+        </section>
+
+        <section id="principles" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Принципы</span>
+            <h2>Базовые правила</h2>
+          </div>
+          <div class="guides-cards guides-cards--three">
+            <article class="guide-card">
+              <h3>Операционная ясность</h3>
+              <p>Интерфейс должен выдерживать плотные таблицы, длинные маршруты и множественные статусы без потери читаемости.</p>
+            </article>
+            <article class="guide-card">
+              <h3>Сильная иерархия действий</h3>
+              <p>Основной бренд `#135CA9` поддерживает структуру, а `#459EFF` выделяет основные кликабельные действия и выбранные состояния.</p>
+            </article>
+            <article class="guide-card">
+              <h3>Предсказуемость сценариев</h3>
+              <p>Похожие объекты оформляются одинаково: фильтры, карточки заявок, статусы и табы должны вести себя единообразно.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="foundations" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Основы</span>
+            <h2>Фундамент системы</h2>
+          </div>
+          <div class="guide-list">
+            <article id="colors" class="guide-block">
+              <h3>Цвет</h3>
+              <p>Палитра расширена по макетам компонентов и элементов: кнопки, активности, статусы, checkbox/toggle, тип кузова, тип груза и auction-действия.</p>
+
+              <div class="palette-group">
+                <h4>Brand & action</h4>
+                <div class="palette-grid">
+                  <div class="palette-card"><span style="background:#0F4D8E"></span><strong>Brand 900</strong><code>#0F4D8E</code></div>
+                  <div class="palette-card"><span style="background:#135CA9"></span><strong>Brand 800</strong><code>#135CA9</code></div>
+                  <div class="palette-card"><span style="background:#2C76C5"></span><strong>Brand 700</strong><code>#2C76C5</code></div>
+                  <div class="palette-card"><span style="background:#E8F2FC"></span><strong>Brand 100</strong><code>#E8F2FC</code></div>
+                  <div class="palette-card"><span style="background:#003D79"></span><strong>Action active</strong><code>#003D79</code></div>
+                  <div class="palette-card"><span style="background:#0F5AA9"></span><strong>Action hover</strong><code>#0F5AA9</code></div>
+                  <div class="palette-card"><span style="background:#459EFF"></span><strong>Action 700</strong><code>#459EFF</code></div>
+                  <div class="palette-card"><span style="background:#EDF6FF"></span><strong>Action 100</strong><code>#EDF6FF</code></div>
+                </div>
+              </div>
+
+              <div class="palette-group">
+                <h4>Neutral & controls</h4>
+                <div class="palette-grid">
+                  <div class="palette-card"><span style="background:#222222"></span><strong>Text primary</strong><code>#222222</code></div>
+                  <div class="palette-card"><span style="background:#4B5563"></span><strong>Text secondary</strong><code>#4B5563</code></div>
+                  <div class="palette-card"><span style="background:#788995"></span><strong>Icon muted</strong><code>#788995</code></div>
+                  <div class="palette-card"><span style="background:#AAAAAA"></span><strong>Disabled text</strong><code>#AAAAAA</code></div>
+                  <div class="palette-card"><span style="background:#C9CED6"></span><strong>Border</strong><code>#C9CED6</code></div>
+                  <div class="palette-card"><span style="background:#D0D3D8"></span><strong>Disabled fill</strong><code>#D0D3D8</code></div>
+                  <div class="palette-card"><span style="background:#F3F5F8"></span><strong>Surface</strong><code>#F3F5F8</code></div>
+                  <div class="palette-card"><span style="background:#FFFFFF"></span><strong>White</strong><code>#FFFFFF</code></div>
+                </div>
+              </div>
+
+              <div class="palette-group">
+                <h4>Status</h4>
+                <div class="palette-grid">
+                  <div class="palette-card"><span style="background:#FFF6DD"></span><strong>Pending fill</strong><code>#FFF6DD</code></div>
+                  <div class="palette-card"><span style="background:#FFB400"></span><strong>Pending icon</strong><code>#FFB400</code></div>
+                  <div class="palette-card"><span style="background:#E8F2FC"></span><strong>Progress fill</strong><code>#E8F2FC</code></div>
+                  <div class="palette-card"><span style="background:#135CA9"></span><strong>Progress text</strong><code>#135CA9</code></div>
+                  <div class="palette-card"><span style="background:#E3F5F0"></span><strong>Success fill</strong><code>#E3F5F0</code></div>
+                  <div class="palette-card"><span style="background:#159A84"></span><strong>Success text</strong><code>#159A84</code></div>
+                  <div class="palette-card"><span style="background:#FDEBEC"></span><strong>Danger fill</strong><code>#FDEBEC</code></div>
+                  <div class="palette-card"><span style="background:#C84242"></span><strong>Danger text</strong><code>#C84242</code></div>
+                  <div class="palette-card"><span style="background:#F6E7FB"></span><strong>Purple fill</strong><code>#F6E7FB</code></div>
+                  <div class="palette-card"><span style="background:#9F2FB3"></span><strong>Purple text</strong><code>#9F2FB3</code></div>
+                  <div class="palette-card"><span style="background:#FFF0E6"></span><strong>Orange fill</strong><code>#FFF0E6</code></div>
+                  <div class="palette-card"><span style="background:#E54D16"></span><strong>Orange text</strong><code>#E54D16</code></div>
+                </div>
+              </div>
+
+              <div class="palette-group">
+                <h4>Component states</h4>
+                <div class="palette-grid">
+                  <div class="palette-card"><span style="background:#459EFF"></span><strong>Hover / focus</strong><code>#459EFF</code></div>
+                  <div class="palette-card"><span style="background:#135CA9"></span><strong>Selected</strong><code>#135CA9</code></div>
+                  <div class="palette-card"><span style="background:#B90000"></span><strong>Error</strong><code>#B90000</code></div>
+                  <div class="palette-card"><span style="background:#A5A5A5"></span><strong>Blocked</strong><code>#A5A5A5</code></div>
+                  <div class="palette-card"><span style="background:#20B9A4"></span><strong>Bid primary</strong><code>#20B9A4</code></div>
+                  <div class="palette-card"><span style="background:#D7261E"></span><strong>Auction danger</strong><code>#D7261E</code></div>
+                  <div class="palette-card"><span style="background:#A00000"></span><strong>Dark danger</strong><code>#A00000</code></div>
+                  <div class="palette-card"><span style="background:#F5FAFF"></span><strong>Hover fill</strong><code>#F5FAFF</code></div>
+                </div>
+              </div>
+            </article>
+
+            <article id="typography" class="guide-block">
+              <h3>Типографика</h3>
+              <div class="type-table">
+                <div class="type-table__row">
+                  <span>Desktop Heading 1</span>
+                  <span>48 / 48 / 700</span>
+                  <strong class="type-demo type-demo--h1">Desktop Headline 1</strong>
+                </div>
+                <div class="type-table__row">
+                  <span>Desktop Heading 2</span>
+                  <span>36 / 40 / 700</span>
+                  <strong class="type-demo type-demo--h2">Desktop Headline 2</strong>
+                </div>
+                <div class="type-table__row">
+                  <span>Desktop Heading 3</span>
+                  <span>30 / 36 / 700</span>
+                  <strong class="type-demo type-demo--h3">Desktop Headline 3</strong>
+                </div>
+                <div class="type-table__row">
+                  <span>Body Base</span>
+                  <span>16 / 24 / 400</span>
+                  <span class="type-demo type-demo--body">Операционный текст, метаданные и значения в карточках заявок.</span>
+                </div>
+              </div>
+            </article>
+
+            <article id="tokens" class="guide-block">
+              <h3>Токены и слои</h3>
+              <div class="resource-grid">
+                <a class="resource-card" href="../tokens/tokens.json">
+                  <strong>tokens.json</strong>
+                  <span>JSON-источник значений для интеграции в код.</span>
+                </a>
+                <a class="resource-card" href="../src/styles/tokens.css">
+                  <strong>tokens.css</strong>
+                  <span>CSS-переменные для React-компонентов и Storybook.</span>
+                </a>
+                <a class="resource-card" href="../foundations/README.md">
+                  <strong>Foundations</strong>
+                  <span>Описание ролей цвета, типографики, отступов и размеров.</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="components" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Компоненты</span>
+            <h2>Контролы, активности и статусы</h2>
+          </div>
+
+          <article id="buttons" class="guide-block">
+            <h3>Кнопки</h3>
+            <p>Обновлены состояния и размеры по `Buttons.pdf`: normal, hover, active, disabled, outline и danger.</p>
+            <div class="state-grid">
+              <div class="state-column">
+                <h4>Normal</h4>
+                <button class="guide-btn guide-btn--primary">Новая заявка</button>
+                <button class="guide-btn guide-btn--outline">Экспорт данных</button>
+                <button class="guide-btn guide-btn--danger">Забрать без торгов</button>
+              </div>
+              <div class="state-column">
+                <h4>Hover</h4>
+                <button class="guide-btn guide-btn--primary" style="background: var(--state-hover)">Новая заявка</button>
+                <button class="guide-btn guide-btn--soft">Изменить встречную</button>
+                <button class="guide-btn guide-btn--danger-active">Снизить ставку</button>
+              </div>
+              <div class="state-column">
+                <h4>Active</h4>
+                <button class="guide-btn guide-btn--active">Новая заявка</button>
+                <button class="guide-btn guide-btn--outline" style="border-color: var(--brand-800)">Заявки</button>
+                <button class="guide-btn guide-btn--danger-active">Забрать без торгов</button>
+              </div>
+              <div class="state-column">
+                <h4>Disabled</h4>
+                <button class="guide-btn guide-btn--disabled">Новая заявка</button>
+                <button class="guide-btn guide-btn--disabled">Отправить в ТК</button>
+                <button class="guide-btn guide-btn--disabled">Снизить ставку</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="fields" class="guide-block">
+            <h3>Поля и фильтры</h3>
+            <div class="field-grid">
+              <label class="guide-field">
+                <span>Дата отправки</span>
+                <div class="guide-input">01.12.2022 - 18.12.2022</div>
+              </label>
+              <label class="guide-field">
+                <span>Перевозчик</span>
+                <div class="guide-input guide-input--muted">Начните из списка</div>
+              </label>
+              <label class="guide-field">
+                <span>Тип перевозки</span>
+                <div class="guide-tags">
+                  <span class="guide-tag">FTL</span>
+                  <span class="guide-tag">LTL</span>
+                  <span class="guide-tag">Pooling</span>
+                </div>
+              </label>
+            </div>
+          </article>
+
+          <article id="choices" class="guide-block">
+            <h3>Элементы выбора</h3>
+            <p>Размеры и состояния обновлены по `Checkbox - toggle.pdf`: checkbox/radio `16px`, toggle `42x22`.</p>
+            <div class="control-sample">
+              <label><input type="checkbox" checked /> <span>Checked</span></label>
+              <label><input type="checkbox" /> <span>Default</span></label>
+              <label><input type="checkbox" disabled checked /> <span>Disabled</span></label>
+              <label><input type="radio" name="radio" checked /> <span>Selected</span></label>
+              <label><input type="radio" name="radio" /> <span>Default</span></label>
+              <span class="switch-sample switch-sample--on"><span class="switch-sample__track"></span><span>On</span></span>
+              <span class="switch-sample"><span class="switch-sample__track"></span><span>Off</span></span>
+            </div>
+          </article>
+
+          <article id="tabs" class="guide-block">
+            <h3>Табы</h3>
+            <div class="tabs-row">
+              <button class="guide-tab guide-tab--active">Данные по аукциону</button>
+              <button class="guide-tab">Ход торгов</button>
+              <button class="guide-tab">История аукциона</button>
+              <button class="guide-tab guide-tab--disabled">Горячая заявка</button>
+            </div>
+          </article>
+
+          <article id="statuses" class="guide-block">
+            <h3>Статусы</h3>
+            <p>Полная матрица обновлена по `Status.pdf`. Высота pill: `24px`, radius: `6px`, цвет всегда семантический.</p>
+            <div class="status-matrix">
+              <span class="guide-pill guide-pill--warning">На подтверждении ТК</span>
+              <span class="guide-pill guide-pill--info">Исполняется</span>
+              <span class="guide-pill guide-pill--success">Доставлено</span>
+              <span class="guide-pill guide-pill--muted">Черновик</span>
+              <span class="guide-pill guide-pill--muted">Завершено</span>
+              <span class="guide-pill guide-pill--muted">Отменено</span>
+              <span class="guide-pill guide-pill--danger">Отклонена ТК</span>
+              <span class="guide-pill guide-pill--purple">Требует уточнения</span>
+              <span class="guide-pill guide-pill--green">Стоимость согласована</span>
+              <span class="guide-pill guide-pill--orange">Стоимость не согласована</span>
+              <span class="guide-pill guide-pill--red-soft">Холостая подача</span>
+              <span class="guide-pill guide-pill--red-soft">Срыв поставки</span>
+              <span class="guide-pill guide-pill--green">Оплачено</span>
+            </div>
+          </article>
+
+          <article id="transport-states" class="guide-block">
+            <h3>Тип кузова</h3>
+            <p>Интерактивный preview на реальных SVG: `body-type-{tent|ref|isot}-{state}.svg`.</p>
+            <div class="body-type-demo" data-body-type-demo>
+              <div class="body-type-field">
+                <div>
+                  <span class="body-type-field__label">Тип кузова</span>
+                </div>
+                <div class="body-type-field__box">
+                  <img
+                    data-body-preview
+                    src="../icons/svg/body-type-tent-normal.svg"
+                    alt="Тент normal"
+                  />
+                </div>
+                <span class="body-type-field__meta" data-body-file>body-type-tent-normal.svg</span>
+              </div>
+              <div class="body-type-demo__panel">
+                <div class="body-type-demo__control">
+                  <span class="demo-title">Type</span>
+                  <div class="segmented-control segmented-control--wide" role="group" aria-label="Тип кузова">
+                    <button class="segmented-control__item is-active" type="button" data-body-type="tent">Тент</button>
+                    <button class="segmented-control__item" type="button" data-body-type="ref">Реф</button>
+                    <button class="segmented-control__item" type="button" data-body-type="isot">Изотерм</button>
+                  </div>
+                </div>
+                <label class="body-type-demo__control">
+                  <span class="demo-title">State</span>
+                  <select class="demo-select" data-body-state-select>
+                    <option value="normal">Default</option>
+                    <option value="hover">Hover</option>
+                    <option value="active">Active</option>
+                    <option value="error">Error</option>
+                    <option value="block">Block</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="inline-note">Матрица ниже оставлена как быстрый reference всех SVG-состояний.</p>
+            <div class="transport-svg-grid">
+              <div class="state-column">
+                <h4>Normal</h4>
+                <img src="../icons/svg/body-type-tent-normal.svg" alt="Тент normal" />
+                <img src="../icons/svg/body-type-ref-normal.svg" alt="Реф normal" />
+                <img src="../icons/svg/body-type-isot-normal.svg" alt="Изотерм normal" />
+              </div>
+              <div class="state-column">
+                <h4>Hover</h4>
+                <img src="../icons/svg/body-type-tent-hover.svg" alt="Тент hover" />
+                <img src="../icons/svg/body-type-ref-hover.svg" alt="Реф hover" />
+                <img src="../icons/svg/body-type-isot-hover.svg" alt="Изотерм hover" />
+              </div>
+              <div class="state-column">
+                <h4>Active</h4>
+                <img src="../icons/svg/body-type-tent-active.svg" alt="Тент active" />
+                <img src="../icons/svg/body-type-ref-active.svg" alt="Реф active" />
+                <img src="../icons/svg/body-type-isot-active.svg" alt="Изотерм active" />
+              </div>
+              <div class="state-column">
+                <h4>Error</h4>
+                <img src="../icons/svg/body-type-tent-error.svg" alt="Тент error" />
+                <img src="../icons/svg/body-type-ref-error.svg" alt="Реф error" />
+                <img src="../icons/svg/body-type-isot-error.svg" alt="Изотерм error" />
+              </div>
+              <div class="state-column">
+                <h4>Block</h4>
+                <img src="../icons/svg/body-type-tent-block.svg" alt="Тент block" />
+                <img src="../icons/svg/body-type-ref-block.svg" alt="Реф block" />
+                <img src="../icons/svg/body-type-isot-block.svg" alt="Изотерм block" />
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <section id="icons" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Библиотека</span>
+            <h2>Иконки</h2>
+          </div>
+          <article class="guide-block">
+            <h3>Первая партия</h3>
+            <p>
+              В систему добавлено `459` SVG-иконок. Имена нормализованы в kebab-case,
+              исходные названия сохранены в карте переименований.
+            </p>
+            <div class="icon-stats">
+              <div>
+                <strong>459</strong>
+                <span>SVG icons</span>
+              </div>
+              <div>
+                <strong>16px</strong>
+                <span>основной размер</span>
+              </div>
+              <div>
+                <strong>light / solid</strong>
+                <span>основные стили</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="icon-naming" class="guide-block">
+            <h3>Нейминг</h3>
+            <p>Базовый формат имени:</p>
+            <div class="code-card">{category}-{subject}-{size}-{style}.svg</div>
+            <div class="resource-grid">
+              <a class="resource-card" href="../icons/README.md">
+                <strong>icons/README.md</strong>
+                <span>Правила именования, структура и список файлов на ручную проверку.</span>
+              </a>
+              <a class="resource-card" href="../icons/meta/rename-map.csv">
+                <strong>rename-map.csv</strong>
+                <span>Связь между исходными именами и новыми именами в библиотеке.</span>
+              </a>
+              <a class="resource-card" href="./icons.html">
+                <strong>Подробная библиотека</strong>
+                <span>Отдельная страница с поиском, фильтрами и полным каталогом SVG.</span>
+              </a>
+            </div>
+          </article>
+
+          <article id="icon-preview" class="guide-block">
+            <h3>Превью библиотеки</h3>
+            <div class="icon-grid">
+              <a class="icon-card" href="../icons/svg/search-loupe-16-light.svg">
+                <img src="../icons/svg/search-loupe-16-light.svg" alt="" />
+                <span>search-loupe</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/ui-filter-funnel-16-light.svg">
+                <img src="../icons/svg/ui-filter-funnel-16-light.svg" alt="" />
+                <span>ui-filter-funnel</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/calendar-16-light.svg">
+                <img src="../icons/svg/calendar-16-light.svg" alt="" />
+                <span>calendar</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/settings-gear-16-solid.svg">
+                <img src="../icons/svg/settings-gear-16-solid.svg" alt="" />
+                <span>settings-gear</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/notification-bell-16-light.svg">
+                <img src="../icons/svg/notification-bell-16-light.svg" alt="" />
+                <span>notification-bell</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/doc-check-16-solid.svg">
+                <img src="../icons/svg/doc-check-16-solid.svg" alt="" />
+                <span>doc-check</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/transport-auto-car-front-16-light.svg">
+                <img src="../icons/svg/transport-auto-car-front-16-light.svg" alt="" />
+                <span>transport-auto</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/money-currency-ruble-16-light.svg">
+                <img src="../icons/svg/money-currency-ruble-16-light.svg" alt="" />
+                <span>money-ruble</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/people-1-check-16-light.svg">
+                <img src="../icons/svg/people-1-check-16-light.svg" alt="" />
+                <span>people-check</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/arrow-a-right-16-light.svg">
+                <img src="../icons/svg/arrow-a-right-16-light.svg" alt="" />
+                <span>arrow-right</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/logo-telegram-16-solid.svg">
+                <img src="../icons/svg/logo-telegram-16-solid.svg" alt="" />
+                <span>logo-telegram</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/book-open-text-16-light.svg">
+                <img src="../icons/svg/book-open-text-16-light.svg" alt="" />
+                <span>book-open-text</span>
+              </a>
+              <a class="icon-card" href="../icons/svg/cargo-alco-16.svg">
+                <img src="../icons/svg/cargo-alco-16.svg" alt="" />
+                <span>cargo-alco</span>
+              </a>
+            </div>
+            <p class="inline-note">
+              Полный каталог из 459 иконок доступен на отдельной странице:
+              <a href="./icons.html">открыть подробную библиотеку</a>.
+            </p>
+          </article>
+        </section>
+
+        <section id="patterns" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Паттерны</span>
+            <h2>Экранные решения</h2>
+          </div>
+
+          <article id="request-card" class="guide-block">
+            <h3>Карточка заявки</h3>
+            <div class="request-row">
+              <div class="request-row__accent"></div>
+              <div class="request-row__content">
+                <div class="request-row__head">
+                  <strong>№ 226570</strong>
+                  <span class="guide-pill guide-pill--warning">На подтверждении ТК</span>
+                </div>
+                <div class="request-row__grid">
+                  <div><span>Тип</span><strong>LTL</strong><a href="#">к FTL № 227332</a></div>
+                  <div><span>Отправка</span><strong>26.10.2022</strong><p>10:00 - 12:00</p></div>
+                  <div><span>Доставка</span><strong>29.10.2022</strong><p>10:00 - 12:00</p></div>
+                  <div><span>Откуда</span><strong>Москва</strong><p>АО “КАЛИНОВ РОДНИК”</p></div>
+                  <div><span>Куда</span><strong>РЦ Екатеринбург</strong><p>АО “Тандер”</p></div>
+                  <div><span>Перевозчик</span><strong>FM Logistic</strong><p>Non-Food, тент, 20т</p></div>
+                  <div><span>Заказ</span><strong>26 паллет</strong><p>234 кг</p></div>
+                  <div><span>Стоимость</span><strong>99 777 ₽</strong><p>(Без НДС)</p></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="application-shell" class="guide-block">
+            <h3>Экран списка заявок</h3>
+            <div class="shell-preview">
+              <div class="shell-preview__top">
+                <strong>Мои заявки</strong>
+                <div class="shell-preview__search">Поиск по номеру бронирования</div>
+                <button class="guide-btn guide-btn--outline">Экспорт данных</button>
+                <button class="guide-btn guide-btn--primary">Новая заявка</button>
+              </div>
+              <div class="shell-preview__filters">
+                <div class="tabs-row">
+                  <button class="guide-tab guide-tab--active">Заявки</button>
+                  <button class="guide-tab">Торги</button>
+                </div>
+                <div class="guide-input">01.12.2022 - 18.12.2022</div>
+                <div class="guide-input guide-input--muted">Введите город или адрес отправки</div>
+                <div class="guide-input guide-input--muted">Начните из списка</div>
+                <div class="guide-chipline">
+                  <span class="guide-pill guide-pill--warning">На подтверждении ТК</span>
+                  <span class="guide-tag">ещё 10</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="filter-panel" class="guide-block">
+            <h3>Панель дополнительных фильтров</h3>
+            <div class="sidebar-preview">
+              <div class="sidebar-preview__head">
+                <strong>Доп. фильтры</strong>
+                <span>Выбрано 2</span>
+              </div>
+              <div class="guide-input guide-input--muted">Статус документов</div>
+              <div class="guide-input">Тент</div>
+              <div class="guide-input">Non Food</div>
+              <button class="guide-btn guide-btn--soft guide-btn--wide">Применить дополнительные фильтры</button>
+            </div>
+          </article>
+
+          <article id="filters-auction" class="guide-block">
+            <h3>Filters Auction</h3>
+            <p>
+              Источник добавлен из локального файла Figma. Превью показывает набор
+              состояний фильтров аукциона: базовый список, открытые дополнительные
+              фильтры, выбранные значения и разные статусы строк.
+            </p>
+            <figure class="fig-preview">
+              <img src="./assets/filters-auction-thumbnail.png" alt="Filters Auction Figma preview" />
+              <figcaption>
+                Source: <a href="../references/figma/filters-auction.fig">references/figma/filters-auction.fig</a>
+              </figcaption>
+            </figure>
+            <div class="resource-grid">
+              <article class="resource-card">
+                <strong>Компоненты из источника</strong>
+                <span>FilterBar, FilterPanel, StatusFilter, DateRangeField, RequestTableRow.</span>
+              </article>
+              <article class="resource-card">
+                <strong>Состояния</strong>
+                <span>Default, selected filters, expanded additional filters, active rows, status variants.</span>
+              </article>
+              <article class="resource-card">
+                <strong>Следующий шаг</strong>
+                <span>Перевести эти состояния в отдельные React-компоненты и Storybook stories.</span>
+              </article>
+            </div>
+          </article>
+        </section>
+
+        <section id="figma-sources" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Источники</span>
+            <h2>Figma references</h2>
+          </div>
+          <article class="guide-block">
+            <h3>Filters Auction.fig</h3>
+            <p>
+              Файл сохранён в репозитории как reference, чтобы можно было отслеживать
+              происхождение паттернов фильтрации и постепенно переносить их в код.
+            </p>
+            <div class="resource-grid">
+              <a class="resource-card" href="../references/figma/filters-auction.fig">
+                <strong>filters-auction.fig</strong>
+                <span>Оригинальный `.fig` файл из первой партии экранов фильтров.</span>
+              </a>
+              <a class="resource-card" href="./assets/filters-auction-thumbnail.png">
+                <strong>thumbnail.png</strong>
+                <span>Превью экрана для статической документации и GitHub review.</span>
+              </a>
+            </div>
+          </article>
+          <article class="guide-block">
+            <h3>Новые источники компонентов</h3>
+            <p>
+              PDF-источники от 16 апреля 2026 года сохранены как reference и используются
+              для обновления цветов, активностей, размеров, кнопок, табов, статусов и
+              selection-компонентов.
+            </p>
+            <div class="source-preview-grid">
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/buttons.png" alt="Buttons states preview" />
+                <figcaption>Buttons.pdf</figcaption>
+              </figure>
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/tabs.png" alt="Tabs states preview" />
+                <figcaption>Tabs.pdf</figcaption>
+              </figure>
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/status.png" alt="Status preview" />
+                <figcaption>Status.pdf</figcaption>
+              </figure>
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/checkbox-toggle.png" alt="Checkbox toggle preview" />
+                <figcaption>Checkbox - toggle.pdf</figcaption>
+              </figure>
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/body-type-icons.png" alt="Body type icons states preview" />
+                <figcaption>icons тип кузова.pdf</figcaption>
+              </figure>
+              <figure class="source-preview-card">
+                <img src="./assets/new-status/cargo-type-icons.png" alt="Cargo type icons states preview" />
+                <figcaption>icons тип груза.pdf</figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script>
+      document.querySelectorAll("[data-body-type-demo]").forEach((demo) => {
+        const preview = demo.querySelector("[data-body-preview]");
+        const fileLabel = demo.querySelector("[data-body-file]");
+        const stateSelect = demo.querySelector("[data-body-state-select]");
+        const typeLabels = {
+          tent: "Тент",
+          ref: "Реф",
+          isot: "Изотерм"
+        };
+        let currentType = "tent";
+        let currentState = "normal";
+
+        function setActive(selector, attr, value) {
+          demo.querySelectorAll(selector).forEach((button) => {
+            button.classList.toggle("is-active", button.dataset[attr] === value);
+          });
+        }
+
+        function render() {
+          const file = `body-type-${currentType}-${currentState}.svg`;
+          preview.src = `../icons/svg/${file}`;
+          preview.alt = `${typeLabels[currentType]} ${currentState}`;
+          fileLabel.textContent = file;
+          setActive("[data-body-type]", "bodyType", currentType);
+        }
+
+        demo.querySelectorAll("[data-body-type]").forEach((button) => {
+          button.addEventListener("click", () => {
+            currentType = button.dataset.bodyType;
+            render();
+          });
+        });
+
+        stateSelect.addEventListener("change", () => {
+          currentState = stateSelect.value;
+          render();
+        });
+      });
+    </script>
+  </body>
+</html>

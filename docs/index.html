@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pooling Guides</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="home-body">
+    <header class="home-hero">
+      <div class="home-hero__inner">
+        <nav class="home-topline">
+          <img class="home-logo" src="./assets/pooling-logo.svg" alt="Pooling" />
+          <label class="home-search">
+            <span>⌕</span>
+            <input type="search" placeholder="Поиск по оглавлению" />
+          </label>
+        </nav>
+
+        <div class="home-hero__content">
+          <div>
+            <span class="home-eyebrow">Pooling Design System</span>
+            <h1>Pooling Guides</h1>
+            <p>
+              Дизайн-система логистического продукта: принципы, foundations,
+              компоненты, иконки, паттерны и исходники для разработки.
+            </p>
+            <div class="home-actions">
+              <a class="home-action home-action--primary" href="./foundations.html">Открыть гайды</a>
+              <a class="home-action home-action--secondary" href="./icons.html">Библиотека иконок</a>
+            </div>
+          </div>
+          <div class="home-hero__preview" aria-hidden="true">
+            <div class="preview-topbar">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="preview-line preview-line--wide"></div>
+            <div class="preview-line"></div>
+            <div class="preview-field"></div>
+            <div class="preview-actions">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="home-section">
+        <h2>Принципы</h2>
+        <div class="home-grid home-grid--principles">
+          <article class="home-group">
+            <h3>Базовые</h3>
+            <a href="./foundations.html#principles">Визуальная чистота</a>
+            <a href="./foundations.html#colors">Цвет</a>
+            <a href="./foundations.html#typography">Типографика</a>
+            <a href="./foundations.html#tokens">Токены</a>
+          </article>
+          <article class="home-group">
+            <h3>Общие правила</h3>
+            <a href="./foundations.html#buttons">Активности</a>
+            <a href="./foundations.html#choices">Элементы выбора</a>
+            <a href="./foundations.html#statuses">Статусы</a>
+            <a href="./foundations.html#transport-states">Тип кузова</a>
+          </article>
+          <article class="home-group">
+            <h3>Паттерны</h3>
+            <a href="./foundations.html#request-card">Карточка заявки</a>
+            <a href="./foundations.html#application-shell">Экран списка заявок</a>
+            <a href="./foundations.html#filter-panel">Панель фильтров</a>
+            <a href="./foundations.html#filters-auction">Filters Auction</a>
+          </article>
+          <article class="home-group">
+            <h3>Источники</h3>
+            <a href="./foundations.html#figma-sources">Figma references</a>
+            <a href="../references/README.md">PDF references</a>
+            <a href="../tokens/tokens.json">JSON tokens</a>
+            <a href="../src/styles/tokens.css">CSS tokens</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <h2>Компоненты</h2>
+        <div class="home-grid">
+          <article class="home-group">
+            <h3>Поля</h3>
+            <a href="./foundations.html#fields">Поля и фильтры</a>
+            <a href="./foundations.html#choices">Checkbox</a>
+            <a href="./foundations.html#choices">Radio</a>
+            <a href="./foundations.html#choices">Toggle</a>
+          </article>
+          <article class="home-group">
+            <h3>Действия</h3>
+            <a href="./foundations.html#buttons">Кнопка</a>
+            <a href="./foundations.html#buttons">Danger action</a>
+            <a href="./foundations.html#buttons">Auction actions</a>
+            <a href="./foundations.html#tabs">Tabs</a>
+          </article>
+          <article class="home-group">
+            <h3>Навигация</h3>
+            <a href="./foundations.html#tabs">Табы</a>
+            <a href="./icons.html">Библиотека иконок</a>
+            <a href="./foundations.html#application-shell">Application shell</a>
+            <a href="../app.html">React preview</a>
+          </article>
+          <article class="home-group">
+            <h3>Индикаторы</h3>
+            <a href="./foundations.html#statuses">Статусы</a>
+            <a href="./foundations.html#transport-states">Тип кузова</a>
+            <a href="./icons.html">Иконки</a>
+            <a href="./icons.html#library">SVG каталог</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <h2>Ресурсы</h2>
+        <div class="home-grid">
+          <article class="home-group">
+            <h3>Дизайн-система</h3>
+            <a href="./foundations.html">Все гайды</a>
+            <a href="./foundations.html#colors">Полная палитра</a>
+            <a href="./foundations.html#typography">Типографика</a>
+            <a href="./foundations.html#components">Компоненты</a>
+          </article>
+          <article class="home-group">
+            <h3>Иконки</h3>
+            <a href="./icons.html">Подробная библиотека</a>
+            <a href="../icons/README.md">Правила нейминга</a>
+            <a href="../icons/meta/rename-map.csv">Rename map</a>
+            <a href="../icons/svg/body-type-tent-normal.svg">Пример SVG</a>
+          </article>
+          <article class="home-group">
+            <h3>Разработка</h3>
+            <a href="../package.json">Package</a>
+            <a href="../src/components/Button.tsx">Button.tsx</a>
+            <a href="../src/components/StatusPill.tsx">StatusPill.tsx</a>
+            <a href="../src/styles/tokens.css">CSS tokens</a>
+          </article>
+          <article class="home-group">
+            <h3>Исходники</h3>
+            <a href="../references/figma/filters-auction.fig">Filters Auction.fig</a>
+            <a href="../references/pdf/new-status/buttons.pdf">Buttons.pdf</a>
+            <a href="../references/pdf/new-status/status.pdf">Status.pdf</a>
+            <a href="../references/pdf/new-status/body-type-icons.pdf">Тип кузова.pdf</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icons Library - Pooling Guides</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="guides-body">
+    <div class="guides-layout">
+      <header class="guides-topbar">
+        <div class="guides-brand">
+          <div class="guides-brand__mark"></div>
+          <div>
+            <strong>Pooling Guides</strong>
+            <span>Подробная библиотека иконок</span>
+          </div>
+        </div>
+        <nav class="guides-topnav">
+          <a href="./index.html">Главная</a>
+          <a href="./foundations.html">Основы</a>
+          <a href="./icons.html">Иконки</a>
+          <a href="../icons/README.md">Правила</a>
+          <a href="../icons/meta/rename-map.csv">Rename map</a>
+          <a href="../app.html">React preview</a>
+        </nav>
+      </header>
+
+      <aside class="guides-sidebar">
+        <label class="guides-search">
+          <span>Поиск по иконкам</span>
+          <input id="icon-search" type="search" placeholder="Например: filter, calendar, logo" />
+        </label>
+
+        <div class="guides-nav">
+          <section class="guides-nav__group">
+            <h3>Каталог</h3>
+            <a href="#overview">Обзор</a>
+            <a href="#filters">Фильтры</a>
+            <a href="#library">Все иконки</a>
+            <a href="#naming">Нейминг</a>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Быстрые категории</h3>
+            <button class="nav-filter" data-category="all">Все</button>
+            <button class="nav-filter" data-category="arrow">Arrow</button>
+            <button class="nav-filter" data-category="ui">UI</button>
+            <button class="nav-filter" data-category="logo">Logo</button>
+            <button class="nav-filter" data-category="people">People</button>
+            <button class="nav-filter" data-category="doc">Doc</button>
+            <button class="nav-filter" data-category="money">Money</button>
+          </section>
+          <section class="guides-nav__group">
+            <h3>Ресурсы</h3>
+            <a href="../icons/svg/calendar-16-light.svg">SVG folder</a>
+            <a href="../icons/README.md">icons/README</a>
+            <a href="../icons/meta/rename-map.csv">rename-map.csv</a>
+          </section>
+        </div>
+      </aside>
+
+      <main class="guides-content">
+        <section id="overview" class="guides-hero">
+          <span class="guides-eyebrow">Icon Library</span>
+          <h1>Подробная библиотека иконок</h1>
+          <p>
+            Каталог показывает импортированную партию из `459` SVG. Здесь можно
+            искать иконки по названию, фильтровать по категории и стилю, открывать
+            исходный SVG и сверяться с картой переименований.
+          </p>
+        </section>
+
+        <section class="guides-section">
+          <div class="icon-stats icon-stats--wide">
+            <div>
+              <strong id="total-count">459</strong>
+              <span>всего SVG</span>
+            </div>
+            <div>
+              <strong id="visible-count">459</strong>
+              <span>показано сейчас</span>
+            </div>
+            <div>
+              <strong id="category-count">0</strong>
+              <span>категорий</span>
+            </div>
+            <div>
+              <strong>16px</strong>
+              <span>основной размер</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="filters" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Управление каталогом</span>
+            <h2>Фильтры</h2>
+          </div>
+          <article class="guide-block">
+            <div class="library-toolbar">
+              <label class="guide-field">
+                <span>Категория</span>
+                <select id="category-filter" class="guide-input"></select>
+              </label>
+              <label class="guide-field">
+                <span>Стиль</span>
+                <select id="style-filter" class="guide-input">
+                  <option value="all">Все стили</option>
+                  <option value="light">Light</option>
+                  <option value="solid">Solid</option>
+                  <option value="color">Color</option>
+                  <option value="gray">Gray</option>
+                  <option value="mixed">Mixed</option>
+                </select>
+              </label>
+              <label class="guide-field">
+                <span>Размер</span>
+                <select id="size-filter" class="guide-input">
+                  <option value="all">Все размеры</option>
+                  <option value="16">16px</option>
+                  <option value="20">20px</option>
+                  <option value="mixed">Mixed</option>
+                </select>
+              </label>
+              <button id="reset-filters" class="guide-btn guide-btn--outline">Сбросить</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="library" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Каталог</span>
+            <h2>Все иконки</h2>
+          </div>
+          <div id="icons-grid" class="icons-library-grid"></div>
+          <p id="empty-state" class="empty-state" hidden>
+            По таким фильтрам иконки не найдены. Попробуйте изменить запрос или сбросить фильтры.
+          </p>
+        </section>
+
+        <section id="naming" class="guides-section">
+          <div class="guides-section__head">
+            <span class="guides-kicker">Правила</span>
+            <h2>Нейминг и сопровождение</h2>
+          </div>
+          <article class="guide-block">
+            <p>Базовый формат имени:</p>
+            <div class="code-card">{category}-{subject}-{size}-{style}.svg</div>
+            <div class="resource-grid">
+              <a class="resource-card" href="../icons/README.md">
+                <strong>Документация</strong>
+                <span>Правила именования, список спорных файлов и структура каталога.</span>
+              </a>
+              <a class="resource-card" href="../icons/meta/rename-map.csv">
+                <strong>Карта переименований</strong>
+                <span>CSV со связью исходного имени и нового имени в дизайн-системе.</span>
+              </a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./assets/icons-manifest.js"></script>
+    <script>
+      const icons = window.ICON_LIBRARY || [];
+      const grid = document.querySelector("#icons-grid");
+      const searchInput = document.querySelector("#icon-search");
+      const categoryFilter = document.querySelector("#category-filter");
+      const styleFilter = document.querySelector("#style-filter");
+      const sizeFilter = document.querySelector("#size-filter");
+      const resetButton = document.querySelector("#reset-filters");
+      const visibleCount = document.querySelector("#visible-count");
+      const totalCount = document.querySelector("#total-count");
+      const categoryCount = document.querySelector("#category-count");
+      const emptyState = document.querySelector("#empty-state");
+
+      const categories = Array.from(new Set(icons.map((icon) => icon.category))).sort();
+
+      totalCount.textContent = icons.length;
+      categoryCount.textContent = categories.length;
+
+      categoryFilter.innerHTML = [
+        '<option value="all">Все категории</option>',
+        ...categories.map((category) => `<option value="${category}">${category}</option>`)
+      ].join("");
+
+      function renderIcon(icon) {
+        return `
+          <a class="library-icon-card" href="../icons/svg/${icon.file}" title="${icon.file}">
+            <span class="library-icon-card__preview">
+              <img src="../icons/svg/${icon.file}" alt="" loading="lazy" />
+            </span>
+            <strong>${icon.name}</strong>
+            <span>${icon.category} · ${icon.size}px · ${icon.style}</span>
+          </a>
+        `;
+      }
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const category = categoryFilter.value;
+        const style = styleFilter.value;
+        const size = sizeFilter.value;
+
+        const filtered = icons.filter((icon) => {
+          const matchesQuery = !query || icon.name.includes(query) || icon.file.includes(query);
+          const matchesCategory = category === "all" || icon.category === category;
+          const matchesStyle = style === "all" || icon.style === style;
+          const matchesSize = size === "all" || icon.size === size;
+          return matchesQuery && matchesCategory && matchesStyle && matchesSize;
+        });
+
+        visibleCount.textContent = filtered.length;
+        grid.innerHTML = filtered.map(renderIcon).join("");
+        emptyState.hidden = filtered.length > 0;
+      }
+
+      document.querySelectorAll(".nav-filter").forEach((button) => {
+        button.addEventListener("click", () => {
+          categoryFilter.value = button.dataset.category;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+      categoryFilter.addEventListener("change", applyFilters);
+      styleFilter.addEventListener("change", applyFilters);
+      sizeFilter.addEventListener("change", applyFilters);
+      resetButton.addEventListener("click", () => {
+        searchInput.value = "";
+        categoryFilter.value = "all";
+        styleFilter.value = "all";
+        sizeFilter.value = "all";
+        applyFilters();
+      });
+
+      applyFilters();
+    </script>
+  </body>
+</html>

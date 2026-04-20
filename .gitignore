@@ -1,0 +1,11 @@
+node_modules
+dist
+storybook-static
+.DS_Store
+.tmp
+.venv_pdf
+~$*
+autovruki_*
+commercial_proposal_autovruki*
+generate_autovruki_*.py
+Первичный анализ АВТОВРУКИ.pdf
